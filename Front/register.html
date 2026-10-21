@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>凌点生鲜 | 用户注册</title>
+    <link rel="shortcut icon" href="/resources/img/logo1.ico">
+    <script src="/resources/jQuery/3.6.1/jquery-3.6.1.min.js"></script>
+    <style>
+        .fix-area {
+            width: 15%;
+            z-index: 1;
+            justify-content: center;
+            text-align: center;
+            position: fixed;
+            left: 40%;
+            top: 48%;
+            padding: .5rem 2rem;
+            background-color: rgb(200, 252, 227);
+            border-radius: 20px;
+        }
+
+        .hidden{
+            display: none;
+        }
+
+        body {
+            background-color: #e3f9fd;
+        }
+
+        main {
+            background-color: #f0fcff;
+            width: 400px;
+            margin: auto;
+            margin-top: 20vh;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        main img {
+            width: 50px;
+            border-radius: 50%;
+            margin-right: .5rem;
+        }
+
+        input {
+            border-radius: 6px;
+        }
+
+        button {
+            border-radius: 6px;
+        }
+    </style>
+    <script>
+        window.onload = () => {
+            function getCookie(name) {
+                var cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    var cookies = document.cookie.split(';');
+                    for (var i = 0; i < cookies.length; i++) {
+                        var cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            document.querySelector('#login').onclick = () => {
+                document.querySelector('.fix-area').classList.remove("hidden")
+                let uname = document.querySelector('#uname').value
+                let name = document.querySelector('#name').value
+                let pass = document.querySelector('#pass').value
+                let repass = document.querySelector('#repass').value
+                let mail = document.querySelector('#mail').value
+                if (pass === repass) {
+                    if (uname != '') {
+                        if (pass != '') {
+                            if (name != '') {
+                                if (mail != '') {
+                                    $.ajax({
+                                        url: 'api/super/register',
+                                        type: 'POST',
+                                        headers: { 'X-CSRFToken': getCookie('csrftoken') },
+                                        data: {
+                                            fname: uname,
+                                            name: name,
+                                            pass: pass,
+                                            email: mail
+                                        },
+                                        success: function (data, status, xhr) {
+                                            if (data.code === 0) {
+                                                document.querySelector('.fix-area').classList.add("hidden")
+                                                location.href = '/login.html'
+                                                alert('注册成功，请前往您的邮箱激活用户')
+                                            } else {
+                                                document.querySelector('.fix-area').classList.add("hidden")
+                                                alert('注册失败：' + data.info)
+                                            }
+                                        },
+                                        error: function (xhr, textStatus, errorThrown) {
+                                            document.querySelector('.fix-area').classList.add("hidden")
+                                            alert('注册失败：请检查邮箱是否为第一次注册\n' + `${xhr.status} \n${textStatus} \n${errorThrown}`)
+                                        }
+                                    })
+                                } else {
+                                    alert('电子邮箱不能为空')
+                                    document.querySelector('.fix-area').classList.add("hidden")
+                                }
+                            } else {
+                                alert('用户名不能为空')
+                                document.querySelector('.fix-area').classList.add("hidden")
+                            }
+                        } else {
+                            alert('密码不能为空')
+                            document.querySelector('.fix-area').classList.add("hidden")
+                        }
+                    } else {
+                        alert('姓名不能为空')
+                        document.querySelector('.fix-area').classList.add("hidden")
+                    }
+                } else {
+                    alert('两次密码不一致，请检查')
+                    document.querySelector('.fix-area').classList.add("hidden")
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <main>
+        <br>
+        <div style="display: flex; justify-content: center;">
+            <img src="/resources/img/logo.png" alt="logo">
+            <span style="font-size: 2.3rem; font-weight: bold;">凌 点 生 鲜</span>
+        </div>
+        <p style="font-weight: lighter; font-size: 15px;">💼 用 户 注 册</p>
+        <div>
+            <input type="text" placeholder="😉 输入您的姓名" id="uname"
+                style="margin-top: 15px; line-height: 24px; width: 250px;">
+        </div>
+        <div>
+            <input type="text" placeholder="👨‍💼 输入新用户账号" id="name"
+                style="margin-top: 17px; line-height: 24px; width: 250px;">
+        </div>
+        <div>
+            <input type="password" placeholder="🔒 输入新用户密码" id="pass"
+                style="margin-top: 15px; line-height: 24px; width: 250px;">
+        </div>
+        <div>
+            <input type="password" placeholder="🔐 确认新用户密码" id="repass"
+                style="margin-top: 15px; line-height: 24px; width: 250px;">
+        </div>
+        <div>
+            <input type="email" placeholder="📫 电子邮件" id="mail"
+                style="margin-top: 15px; line-height: 24px; width: 250px;">
+        </div>
+        <div>
+            <button style="margin-top: 15px; width: 80px; height: 30px; font-size: .9rem;" id="login">📌 注 册 </button>
+        </div>
+        <div>
+            <br>
+            🥰 已有账号？
+            <a href="/login.html" target="_self" style="text-decoration: none; color: rgb(59, 130, 246);
+            ">👉 去登录</a>
+        </div>
+        <br>
+        <div class="fix-area hidden">
+            <p>处理中，请稍后</p>
+        </div>
+    </main>
+</body>
+
+</html>
